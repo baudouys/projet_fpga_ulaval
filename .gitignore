@@ -1,0 +1,29 @@
+# Vivado
+.cache/
+.hw/
+.ip_user_files/
+.sim/
+.srcs/
+.xil/
+.runs/
+.gen/
+.webtalk/
+*.log
+*.jou
+*.str
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.lpr
+*.wpc
+
+# IntelliJ / CLion / PyCharm
+.idea/
+*.iml
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.old
+*.backup
