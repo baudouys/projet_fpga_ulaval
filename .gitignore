@@ -1,29 +1,41 @@
 # Vivado
-.cache/
-.hw/
-.ip_user_files/
-.sim/
-.srcs/
-.xil/
-.runs/
-.gen/
-.webtalk/
-*.log
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.srcs/**/bd/
+*.srcs/**/ip/
+*.srcs/**/sim_1/
+*.runs/
+*.xil/
+*.webtalk/
 *.jou
+*.log
 *.str
 *.dcp
 *.bit
 *.bin
 *.ltx
+*.hwdef
+*.pb
+*.rpt
 *.lpr
 *.wpc
+*.xpr.user
 
 # IntelliJ / CLion / PyCharm
 .idea/
 *.iml
 
-# Fichiers temporaires
+# Generic temp
 *.tmp
 *.bak
 *.old
 *.backup
+
+# VSCode (si jamais)
+.vscode/
+
+# Git
+.repo/
