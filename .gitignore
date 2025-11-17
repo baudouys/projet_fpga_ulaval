@@ -1,41 +1,39 @@
-# Vivado
+# Vivado auto-generated folders
 *.cache/
-*.gen/
 *.hw/
 *.ip_user_files/
-*.sim/
-*.srcs/**/bd/
-*.srcs/**/ip/
-*.srcs/**/sim_1/
 *.runs/
+*.sim/
 *.xil/
+*.gen/
 *.webtalk/
-*.jou
+
+# Log and temporary files
 *.log
+*.jou
 *.str
+*.wdb
+
+# IP + block design generated outputs
+# KEEP .bd but ignore everything generated around it
+**/bd/**/hdl/
+**/bd/**/ip/
+**/bd/**/ipshared/
 *.dcp
-*.bit
-*.bin
-*.ltx
-*.hwdef
-*.pb
-*.rpt
-*.lpr
-*.wpc
-*.xpr.user
 
-# IntelliJ / CLion / PyCharm
-.idea/
-*.iml
+# Simulation outputs
+*.vcd
+*.saif
+*.wcfg
 
-# Generic temp
-*.tmp
-*.bak
-*.old
-*.backup
+# Keep HDL, constraints, TCL, BD
+!**/*.vhd
+!**/*.vhdl
+!**/*.v
+!**/*.sv
+!**/*.xdc
+!**/*.tcl
+!**/*.bd
 
-# VSCode (si jamais)
-.vscode/
-
-# Git
-.repo/
+# Optionnel : garder le fichier du projet
+!*.xpr
