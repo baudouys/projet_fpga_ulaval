@@ -39,3 +39,5 @@
 !*.xpr
 
 *.idea
+
+UI/__pycache__

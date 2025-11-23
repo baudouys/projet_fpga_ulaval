@@ -13,7 +13,7 @@ except Exception:
     serial = None
 
 
-BAUDRATE = 115200
+BAUDRATE = 19200
 BYTES_PER_FRAME = 5
 IMAGE_WIDTH = 1920
 IMAGE_HEIGHT = 1080
