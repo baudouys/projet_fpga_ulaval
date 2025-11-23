@@ -6,8 +6,7 @@
       "name": "HDMI_bd",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2023.1",
-      "validated": "true"
+      "tool_version": "2023.1"
     },
     "design_tree": {
       "clk_wiz_0": "",
@@ -16,36 +15,10 @@
       "xlconstant_0": "",
       "module_marqueur_de_H_0": "",
       "h_detection_0": "",
-      "h_filter_0": ""
+      "h_filter_0": "",
+      "transmetteur_UART_0": ""
     },
     "interface_ports": {
-      "hdmi_in": {
-        "mode": "Slave",
-        "vlnv_bus_definition": "digilentinc.com:interface:tmds:1.0",
-        "vlnv": "digilentinc.com:interface:tmds_rtl:1.0",
-        "port_maps": {
-          "CLK_P": {
-            "physical_name": "hdmi_in_clk_p",
-            "direction": "I"
-          },
-          "CLK_N": {
-            "physical_name": "hdmi_in_clk_n",
-            "direction": "I"
-          },
-          "DATA_P": {
-            "physical_name": "hdmi_in_data_p",
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          },
-          "DATA_N": {
-            "physical_name": "hdmi_in_data_n",
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          }
-        }
-      },
       "hdmi_in_ddc": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:iic:1.0",
@@ -76,33 +49,6 @@
             "direction": "O"
           }
         }
-      },
-      "hdmi_out": {
-        "mode": "Master",
-        "vlnv_bus_definition": "digilentinc.com:interface:tmds:1.0",
-        "vlnv": "digilentinc.com:interface:tmds_rtl:1.0",
-        "port_maps": {
-          "CLK_P": {
-            "physical_name": "hdmi_out_clk_p",
-            "direction": "O"
-          },
-          "CLK_N": {
-            "physical_name": "hdmi_out_clk_n",
-            "direction": "O"
-          },
-          "DATA_P": {
-            "physical_name": "hdmi_out_data_p",
-            "direction": "O",
-            "left": "2",
-            "right": "0"
-          },
-          "DATA_N": {
-            "physical_name": "hdmi_out_data_n",
-            "direction": "O",
-            "left": "2",
-            "right": "0"
-          }
-        }
       }
     },
     "ports": {
@@ -110,24 +56,8 @@
         "type": "clk",
         "direction": "I",
         "parameters": {
-          "CLK_DOMAIN": {
-            "value": "HDMI_bd_CLK",
-            "value_src": "default"
-          },
           "FREQ_HZ": {
             "value": "125000000"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
           }
         }
       },
@@ -135,10 +65,6 @@
         "type": "rst",
         "direction": "I",
         "parameters": {
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
           "POLARITY": {
             "value": "ACTIVE_HIGH"
           }
@@ -168,6 +94,15 @@
         "direction": "O",
         "left": "3",
         "right": "0"
+      },
+      "OCCUPE_0": {
+        "direction": "O"
+      },
+      "TERMINE_0": {
+        "direction": "O"
+      },
+      "TX_0": {
+        "direction": "O"
       }
     },
     "components": {
@@ -452,6 +387,50 @@
             "direction": "O"
           }
         }
+      },
+      "transmetteur_UART_0": {
+        "vlnv": "xilinx.com:module_ref:transmetteur_UART:1.0",
+        "xci_name": "HDMI_bd_transmetteur_UART_0_0",
+        "xci_path": "ip\\HDMI_bd_transmetteur_UART_0_0\\HDMI_bd_transmetteur_UART_0_0.xci",
+        "inst_hier_path": "transmetteur_UART_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "transmetteur_UART",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "RESET": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "CLK": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "RESET",
+                "value_src": "constant"
+              }
+            }
+          },
+          "START": {
+            "direction": "I"
+          },
+          "DATA_IN": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "OCCUPE": {
+            "direction": "O"
+          },
+          "TERMINE": {
+            "direction": "O"
+          },
+          "TX": {
+            "direction": "O"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -459,18 +438,6 @@
         "interface_ports": [
           "dvi2rgb_0/DDC",
           "hdmi_in_ddc"
-        ]
-      },
-      "hdmi_in_1": {
-        "interface_ports": [
-          "dvi2rgb_0/TMDS",
-          "hdmi_in"
-        ]
-      },
-      "rgb2dvi_0_TMDS": {
-        "interface_ports": [
-          "rgb2dvi_0/TMDS",
-          "hdmi_out"
         ]
       }
     },
@@ -493,7 +460,8 @@
           "rgb2dvi_0/PixelClk",
           "module_marqueur_de_H_0/clk",
           "h_detection_0/pixelClk",
-          "h_filter_0/pixelClk"
+          "h_filter_0/pixelClk",
+          "transmetteur_UART_0/CLK"
         ]
       },
       "dvi2rgb_0_vid_pData": {
@@ -594,7 +562,26 @@
           "clk_wiz_0/reset",
           "dvi2rgb_0/aRst",
           "dvi2rgb_0/pRst",
-          "rgb2dvi_0/aRst"
+          "rgb2dvi_0/aRst",
+          "transmetteur_UART_0/RESET"
+        ]
+      },
+      "transmetteur_UART_0_OCCUPE": {
+        "ports": [
+          "transmetteur_UART_0/OCCUPE",
+          "OCCUPE_0"
+        ]
+      },
+      "transmetteur_UART_0_TERMINE": {
+        "ports": [
+          "transmetteur_UART_0/TERMINE",
+          "TERMINE_0"
+        ]
+      },
+      "transmetteur_UART_0_TX": {
+        "ports": [
+          "transmetteur_UART_0/TX",
+          "TX_0"
         ]
       },
       "xlconstant_0_dout": {

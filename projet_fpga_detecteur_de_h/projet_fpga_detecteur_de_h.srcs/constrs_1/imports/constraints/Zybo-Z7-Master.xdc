@@ -1,3 +1,8 @@
+set_property PACKAGE_PIN V12 [get_ports OCCUPE_0]
+set_property PACKAGE_PIN W16 [get_ports TERMINE_0]
+set_property PACKAGE_PIN Y14 [get_ports TX_0]
+set_property IOSTANDARD LVCMOS33 [get_ports {OCCUPE TERMINE TX}]
+
 ## This file is a general .xdc for the Zybo Z7 Rev. B
 ## It is compatible with the Zybo Z7-20 and Zybo Z7-10
 ## To use it in a project:

@@ -1539,6 +1539,14 @@
       <spirit:name>IIC_BOARD_INTERFACE</spirit:name>
       <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.IIC_BOARD_INTERFACE"/>
     </spirit:parameter>
+    <spirit:parameter>
+      <spirit:name>USE_RDI_CUSTOMIZATION</spirit:name>
+      <spirit:value spirit:id="PROJECT_PARAM.USE_RDI_CUSTOMIZATION">TRUE</spirit:value>
+    </spirit:parameter>
+    <spirit:parameter>
+      <spirit:name>USE_RDI_GENERATION</spirit:name>
+      <spirit:value spirit:id="PROJECT_PARAM.USE_RDI_GENERATION">TRUE</spirit:value>
+    </spirit:parameter>
   </spirit:parameters>
   <spirit:vendorExtensions>
     <xilinx:coreExtensions>
