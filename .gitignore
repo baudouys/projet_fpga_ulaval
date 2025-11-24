@@ -7,6 +7,7 @@
 *.xil/
 *.gen/
 *.webtalk/
+*repo/
 
 # Log and temporary files
 *.log
@@ -19,7 +20,13 @@
 **/bd/**/hdl/
 **/bd/**/ip/
 **/bd/**/ipshared/
+*.bda
+*.bxml
+*.hwdef
 *.dcp
+*.ui
+*.protoinst
+*.hwh
 
 # Simulation outputs
 *.vcd
@@ -35,7 +42,9 @@
 !**/*.tcl
 !**/*.bd
 
-# Optionnel : garder le fichier du projet
-!*.xpr
+*.backup
+*.tmp
+
+*.xpr
 
 *.idea
