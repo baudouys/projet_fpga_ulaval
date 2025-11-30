@@ -13,10 +13,10 @@ except Exception:
     serial = None
 
 
-BAUDRATE = 115200
+BAUDRATE = 19200
 BYTES_PER_FRAME = 5
-IMAGE_WIDTH = 1920
-IMAGE_HEIGHT = 1080
+IMAGE_WIDTH = 1280
+IMAGE_HEIGHT = 720
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,8 @@ class FrameDecoder:
                 f"reçu {len(frame_bytes)}"
             )
 
-        p1, p2, p3, p4, p5 = frame_bytes
+        p5, p4, p3, p2, p1 = frame_bytes
+        print(frame_bytes)
         h_found = p1 & 0x01
         x = (p2 << 8) | p3
         y = (p4 << 8) | p5
